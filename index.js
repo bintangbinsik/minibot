@@ -3,7 +3,6 @@ const pino = require('pino');
 const readline = require('readline');
 // fitur ada orang hapus pesan
 const { buatStiker } = require('./lib/sticker');
-const { tangkapPesanHapus } = require('./lib/pesandihapus');
 // Konfigurasi untuk input dari terminal
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
 const question = (text) => new Promise((resolve) => rl.question(text, resolve));
