@@ -1,7 +1,8 @@
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason } = require('@whiskeysockets/baileys');
 const pino = require('pino');
 const readline = require('readline');
-// fitur ada orang hapus pesan
+// fitur
+const { tangkapRVO } = require('./lib/rvo');
 const { buatStiker } = require('./lib/sticker');
 // Konfigurasi untuk input dari terminal
 const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
@@ -56,6 +57,13 @@ async function startBot() {
     sock.ev.on('messages.upsert', async (m) => {
     const msg = m.messages[0];
     if (!msg.message) return;
+
+    // --- FITUR RVO (ANTI VIEW ONCE) ---
+        if (msg.message.viewOnceMessageV2 || msg.message.viewOnceMessage) {
+                // Ganti dengan nomor WhatsApp Anda
+                        const nomorTujuan = '6285774446087@s.whatsapp.net'; 
+                                await tangkapRVO(sock, msg, nomorTujuan);
+                                    }
 
         // --- TAMBAHKAN KODE INI ---
         if (!msg.message) return;
